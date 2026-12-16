@@ -1,33 +1,25 @@
 import java.util.Random;
 
-public class Enemigo {
-    private int fila, columna;
-    private int salud = 1;
-    private Random rand = new Random();
+public class Enemigo extends Entidad {
+    protected int salud;
 
-    public Enemigo(int fila, int columna) {
-        this.fila = fila;
-        this.columna = columna;
+    public Enemigo(int fila, int columna, int salud) {
+        super(fila, columna);
+        this.salud = salud;
     }
 
-    public void mover(int limite) {
+    public void mover(int tamano, Random rand) {
         int movimiento = rand.nextInt(3) - 1;
-        columna = Math.max(0, Math.min(limite - 1, columna + movimiento));
+        columna = Math.max(0, Math.min(tamano - 1, columna + movimiento));
     }
 
-    public void recibirDanio(int d) {
-        salud -= d;
-    }
+    public void descender() { fila++; }
+    public void recibirDanio(int d) { salud -= d; }
+    public boolean estaVivo() { return salud > 0; }
+    public int getSalud() { return salud; }
+    public int getProbabilidadDisparo() { return 12; }
+    public int getPuntos() { return 10; }
 
-    public boolean estaVivo() {
-        return salud > 0;
-    }
-
-    public int getFila() {
-        return fila;
-    }
-
-    public int getColumna() {
-        return columna;
-    }
+    @Override
+    public char getSimbolo() { return salud > 1 ? 'B' : 'E'; }
 }

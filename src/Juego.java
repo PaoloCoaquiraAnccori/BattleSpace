@@ -34,14 +34,15 @@ public class Juego {
             System.out.print("Mover (w/a/s/d), disparar (f), salir (x): ");
             char accion = scanner.nextLine().toLowerCase().charAt(0);
 
-            if (accion == 'x') break;
+            if (accion == 'x')
+                break;
             if (accion == 'f') {
-                disparosJugador.add(new int[]{jugador.getFila() - 1, jugador.getColumna()});
+                disparosJugador.add(new int[] { jugador.getFila() - 1, jugador.getColumna() });
                 if (jugador.tieneAtaqueDoble()) {
                     if (jugador.getColumna() > 0)
-                        disparosJugador.add(new int[]{jugador.getFila() - 1, jugador.getColumna() - 1});
+                        disparosJugador.add(new int[] { jugador.getFila() - 1, jugador.getColumna() - 1 });
                     if (jugador.getColumna() < TAMANO - 1)
-                        disparosJugador.add(new int[]{jugador.getFila() - 1, jugador.getColumna() + 1});
+                        disparosJugador.add(new int[] { jugador.getFila() - 1, jugador.getColumna() + 1 });
                 }
             } else {
                 jugador.mover(accion, TAMANO);
@@ -59,28 +60,34 @@ public class Juego {
 
     private void mostrarTablero() {
         char[][] tablero = new char[TAMANO][TAMANO];
-        for (char[] fila : tablero) Arrays.fill(fila, '.');
+        for (char[] fila : tablero)
+            Arrays.fill(fila, '.');
 
         tablero[jugador.getFila()][jugador.getColumna()] = 'J';
 
         for (Enemigo e : enemigos) {
-            if (e.estaVivo()) tablero[e.getFila()][e.getColumna()] = 'E';
+            if (e.estaVivo())
+                tablero[e.getFila()][e.getColumna()] = 'E';
         }
 
         for (int[] d : disparosJugador) {
-            if (estaEnRango(d[0], d[1])) tablero[d[0]][d[1]] = '|';
+            if (estaEnRango(d[0], d[1]))
+                tablero[d[0]][d[1]] = '|';
         }
 
         for (int[] d : disparosEnemigos) {
-            if (estaEnRango(d[0], d[1])) tablero[d[0]][d[1]] = '*';
+            if (estaEnRango(d[0], d[1]))
+                tablero[d[0]][d[1]] = '*';
         }
 
         for (Mejora m : mejoras) {
-            if (estaEnRango(m.getFila(), m.getColumna())) tablero[m.getFila()][m.getColumna()] = 'M';
+            if (estaEnRango(m.getFila(), m.getColumna()))
+                tablero[m.getFila()][m.getColumna()] = 'M';
         }
 
         for (char[] fila : tablero) {
-            for (char c : fila) System.out.print(c + " ");
+            for (char c : fila)
+                System.out.print(c + " ");
             System.out.println();
         }
     }
@@ -90,7 +97,7 @@ public class Juego {
             if (e.estaVivo()) {
                 e.mover(TAMANO);
                 if (random.nextInt(100) < 20) {
-                    disparosEnemigos.add(new int[]{e.getFila() + 1, e.getColumna()});
+                    disparosEnemigos.add(new int[] { e.getFila() + 1, e.getColumna() });
                 }
             }
         }
@@ -106,7 +113,8 @@ public class Juego {
         while (it.hasNext()) {
             Mejora m = it.next();
             m.caer();
-            if (m.getFila() >= TAMANO) it.remove();
+            if (m.getFila() >= TAMANO)
+                it.remove();
         }
     }
 

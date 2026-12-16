@@ -23,6 +23,11 @@ public class Enemigo {
         return salud > 0;
     }
 
-    public int getFila() { return fila; }
-    public int getColumna() { return columna; }
+    public int getFila() {
+        return fila;
+    }
+
+    public int getColumna() {
+        return columna;
+    }
 }

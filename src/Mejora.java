@@ -12,7 +12,15 @@ public class Mejora {
         fila++;
     }
 
-    public int getFila() { return fila; }
-    public int getColumna() { return columna; }
-    public String getTipo() { return tipo; }
+    public int getFila() {
+        return fila;
+    }
+
+    public int getColumna() {
+        return columna;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
 }

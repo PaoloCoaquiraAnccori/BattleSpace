@@ -3,7 +3,7 @@ public class Jugador {
     private int fila, columna;
     private int salud = 5;
     private int puntaje = 0;
-    private int ataqueDobleTurnos = 0;//prueba
+    private int ataqueDobleTurnos = 0;// prueba
 
     public Jugador(String nombre, int fila, int columna) {
         this.nombre = nombre;
@@ -41,15 +41,27 @@ public class Jugador {
     }
 
     public void reducirTurnoAtaque() {
-        if (ataqueDobleTurnos > 0) ataqueDobleTurnos--;
+        if (ataqueDobleTurnos > 0)
+            ataqueDobleTurnos--;
     }
 
     public boolean estaVivo() {
         return salud > 0;
     }
 
-    public int getFila() { return fila; }
-    public int getColumna() { return columna; }
-    public int getSalud() { return salud; }
-    public int getPuntaje() { return puntaje; }
+    public int getFila() {
+        return fila;
+    }
+
+    public int getColumna() {
+        return columna;
+    }
+
+    public int getSalud() {
+        return salud;
+    }
+
+    public int getPuntaje() {
+        return puntaje;
+    }
 }

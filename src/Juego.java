@@ -30,7 +30,7 @@ public class Juego {
             String entrada = leerLinea();
             if (entrada == null || entrada.equals("x")) break;
             if (entrada.length() != 1 || !"wasdf".contains(entrada)) {
-                mostrarAyuda(); // una tecla equivocada no gasta turno
+                mostrarAyuda(); // para que una tecla equivocada no gaste turno
                 continue;
             }
 
@@ -48,7 +48,7 @@ public class Juego {
         System.out.println("Juego terminado. Puntaje final: " + jugador.getPuntaje());
     }
 
-    /** Devuelve null si se cierra la entrada. */
+    
     private String leerLinea() {
         return scanner.hasNextLine() ? scanner.nextLine().trim().toLowerCase() : null;
     }
